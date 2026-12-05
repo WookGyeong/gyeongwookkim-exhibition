@@ -225,12 +225,13 @@ body.open .info{display:grid;animation:up .8s ease .9s both}
     else{const y=window.scrollY;window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{b.classList.remove('open');document.documentElement.classList.remove('open')},y>40?420:0)}
     txt.setAttribute('aria-hidden',String(!o));info.setAttribute('aria-hidden',String(!o));
   };
-  const more=$('more'); let shown=false;
-  const upd=()=>{const on=b.classList.contains('open')&&shown===false&&window.scrollY<120&&!modal.classList.contains('on');more.classList.toggle('on',on)};
-  window.addEventListener('scroll',()=>{if(window.scrollY>120)shown=true;upd()},{passive:true});
-  more.addEventListener('click',()=>{shown=true;upd();info.scrollIntoView({behavior:'smooth',block:'start'})});
-  seal.addEventListener('click',()=>{shown=false;setTimeout(upd,2600)});
-  $('fold').addEventListener('click',()=>{more.classList.remove('on')});
+  const more=$('more'); let ready=false;
+  const upd=()=>{const r=info.getBoundingClientRect();const below=r.top>window.innerHeight-40;
+    more.classList.toggle('on',ready&&b.classList.contains('open')&&below&&!modal.classList.contains('on'))};
+  window.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd);
+  more.addEventListener('click',()=>info.scrollIntoView({behavior:'smooth',block:'start'}));
+  seal.addEventListener('click',()=>{ready=false;setTimeout(()=>{ready=true;upd()},2400)});
+  $('fold').addEventListener('click',()=>{ready=false;more.classList.remove('on')});
   seal.addEventListener('click',()=>open(true));
   $('fold').addEventListener('click',()=>open(false));
 
