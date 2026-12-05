@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김경욱 과정전시 초대장</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: 친구에게 건네는 짧은 편지, 흑백 포스터의 단단함
+   IDEA: 봉투(흰 면)에 이름을 적고 열면 편지(검은 면)가 나온다
+   PICTURE: 원본 Invitation 로고와 작업 썸네일 그대로
+   COLOUR and TYPE: #fff / #111 두 면만, Pretendard
+   LAYOUT: 9:16 한 장, 가운데 빈 자리에 이름칸 → 편지 */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);transition:background .9s ease,color .9s ease}
+body{font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body.open{--bg:#111;--ink:#fff}
+img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.ink{background:var(--ink);transition:background-color .9s ease;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.swap{position:relative}.swap img+img{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+body.open .swap img+img{opacity:1}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes down{from{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{width:min(100%,520px);margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:6.5% 5.4% 7%}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.hl{width:29%;animation:down .8s var(--ease) .1s both}.hr{width:25.5%;animation:down .8s var(--ease) .25s both}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14% 0 6%}
+.tilt{perspective:900px;width:92%;margin:0 auto 0 -2%}
+.logo{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);will-change:transform;cursor:pointer}
+.logo .draw{animation:draw 1.4s cubic-bezier(.7,0,.2,1) .45s both}
+.logo.pop .draw{animation:pop .5s var(--ease)}
+@keyframes draw{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0)}}
+@keyframes pop{40%{transform:scale(1.04) rotate(-1.2deg)}}
+</style>
+<main class="stage" id="stage">
+  <div class="top">
+    <div class="ink hl" role="img" aria-label="영남대학교 시각디자인학과 과정전시" style="--m:url(img/hl_m.png);aspect-ratio:1180/696"></div>
+    <div class="ink hr" role="img" aria-label="천마아트센터, 12월 14일 월요일부터 12월 20일 일요일까지" style="--m:url(img/hr_m.png);aspect-ratio:1019/682"></div>
+  </div>
+
+  <div class="mid">
+    <div class="tilt"><div class="logo" id="logo"><div class="ink draw" role="img" aria-label="Invitation, Gyeong Wook Kim" style="--m:url(img/logo_m.png);aspect-ratio:3679/1827"></div></div></div>
+
+    <style>
+    .letter{position:relative;margin-top:8%;min-height:17em;display:grid;place-items:center;text-align:center;font-size:clamp(13px,3.5vw,17px);font-weight:500;letter-spacing:-.01em;word-break:keep-all}
+    .letter>*{grid-area:1/1}
+    .letter p{margin:0 0 1.15em}
+    .letter .ln{display:block;opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease;text-wrap:balance}
+    .letter .to{font-weight:800;font-size:1.15em}
+    body.open .letter .ln{opacity:1;transform:none;transition-duration:.7s;transition-delay:var(--d,0s)}
+    .closed{display:flex;flex-direction:column;align-items:center;gap:22px;transition:opacity .5s ease .45s,transform .5s ease .45s}
+    .intro{animation:up .8s var(--ease) 1.7s both;display:grid;place-items:center}
+    body.open .closed{opacity:0;transform:scale(.96);pointer-events:none;transition-delay:0s;transition-duration:.35s}
+    .name{display:flex;align-items:baseline;justify-content:center;gap:.15em;font-size:clamp(22px,6.4vw,30px);font-weight:800;letter-spacing:-.02em}
+    .name input{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid color-mix(in srgb,currentColor 45%,transparent);text-align:center;width:3em;padding:0 .2em .05em;margin:0 .1em;border-radius:0;outline:0;transition:width .2s var(--ease),border-color .2s}
+    .ghost{position:absolute;visibility:hidden;white-space:pre;pointer-events:none}
+    .name input::placeholder{color:currentColor;opacity:.25}
+    .name input:focus{border-bottom-color:currentColor}
+    .seal{display:flex;flex-direction:column;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:600;color:#111;background:none;border:0;cursor:pointer;padding:8px 18px;min-height:44px}
+    .env{width:68px;height:46px;position:relative;border-radius:6px;background:#111;animation:bob 2.4s ease-in-out infinite;transition:transform .3s var(--ease);perspective:200px}
+    .env::before{content:"";position:absolute;inset:0 0 auto;height:62%;background:#3a3a3a;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0;transform-origin:top;transition:transform .45s var(--ease),background .3s}
+    .seal:hover .env{transform:translateY(-3px) rotate(-4deg)}
+    .seal:hover .env::before{background:#555}
+    .seal:active .env{transform:scale(.94)}
+    body.opening .env::before{transform:rotateX(180deg)}
+    .seal:focus-visible{outline:2px solid #111;outline-offset:4px;border-radius:8px}
+    @keyframes bob{50%{transform:translateY(-5px)}}
+    </style>
+    <section class="letter" aria-live="polite">
+      <div class="txt" id="txt" aria-hidden="true">
+        <p class="hasname" hidden><span class="ln to"><span class="nm"></span>님께</span></p>
+        <p><span class="ln">나의 소중한 사람들만 받을 수 있다는 초대장 💌</span></p>
+        <p><span class="ln">이 편지는 영남대로부터 시작되어…. 저의 과정전에 초대합니다.</span><span class="ln">그동안 꼼지락거리며 멘헤라로 만든 것들을 보여주고 싶군요.</span></p>
+        <p><span class="ln">소정의 선물도 마련해 두었으니</span><span class="ln">빈손으로 와서 두 손 무겁게 돌아가세요.</span></p>
+        <p style="margin:0"><span class="ln">그럼. -경욱이가-</span></p>
+      </div>
+      <div class="intro"><div class="closed">
+        <label class="name">(<input id="nameTop" class="nameIn" maxlength="10" placeholder="이름" autocomplete="off" aria-label="받는 사람 이름">)님</label>
+        <button class="seal" id="seal" type="button"><span class="env" aria-hidden="true"></span><span id="sealTxt">눌러서 편지 열기</span></button>
+      </div></div>
+    </section>
+  </div>
+
+  <style>
+  .works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4%;width:84%;margin:0 auto 5.5%;perspective:700px}
+  .works .swap{border-radius:9%;overflow:hidden;cursor:pointer;animation:up .7s var(--ease) both;transition:transform .35s var(--ease),box-shadow .35s;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .works .swap:nth-child(1){animation-delay:1.25s}.works .swap:nth-child(2){animation-delay:1.35s}.works .swap:nth-child(3){animation-delay:1.45s}
+  .works .swap.hot{transform:translateY(-6px) scale(1.06) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 14px 26px -12px rgba(0,0,0,.45);z-index:1}
+  .title{width:78%;margin:0 auto;animation:up .8s var(--ease) 1.55s both}
+  </style>
+  <div class="works" id="works">
+    <div class="swap"><img src="img/t1_w.webp" alt="SIXTHSENSE 포스터"><img src="img/t1_b.webp" alt=""></div>
+    <div class="swap"><img src="img/t2_w.webp" alt="DISSMISS 피켓"><img src="img/t2_b.webp" alt=""></div>
+    <div class="swap"><img src="img/t3_w.webp" alt="PLATE KIT 태블릿 화면"><img src="img/t3_b.webp" alt=""></div>
+  </div>
+  <div class="ink title" role="img" aria-label="BX, Visual Interaction Design" style="--m:url(img/title_m.png);aspect-ratio:3121/278"></div>
+</main>
+
+<style>
+.info{width:min(100%,520px);margin:0 auto;padding:8px 5.4% 56px;display:grid;gap:22px;opacity:0;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+body.open .info{opacity:1;transform:none;pointer-events:auto;transition:opacity .8s ease .9s,transform .8s ease .9s}
+.save{display:grid;gap:14px;padding:26px 20px 20px;background:color-mix(in srgb,var(--ink) 8%,var(--bg));border-radius:22px;text-align:center}
+.save .name{font-size:22px;font-weight:700}
+.save p{margin:-4px 0 0;font-size:13px;opacity:.5}
+.facts{margin:0;display:grid;background:color-mix(in srgb,var(--ink) 8%,var(--bg));border-radius:22px;padding:6px 20px}
+.row{display:grid;grid-template-columns:4.5em 1fr;gap:4px 12px;padding:16px 0}
+.row+.row{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 9%,transparent)}
+.row dt{opacity:.5}
+.row dt{font-weight:700}.row dd{margin:0;font-weight:500}
+.row small{display:block;font-size:13px;opacity:.6;font-weight:400}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btn{min-height:50px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 14px;border-radius:16px;border:0;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,var(--bg));
+  font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;line-height:1.25;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.toast{text-align:center;font-size:13px;opacity:0;transition:opacity .3s;min-height:1.2em;margin-top:-10px}
+.toast.on{opacity:.7}
+.fold{justify-self:center;background:none;border:0;color:var(--ink);opacity:.55;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+@media(max-width:360px){.btns{grid-template-columns:1fr}}
+</style>
+<section class="info" id="info" aria-hidden="true">
+  <div class="save">
+    <label class="name">(<input id="nameSave" class="nameIn" maxlength="10" placeholder="이름" autocomplete="off" aria-label="초대장에 넣을 이름">)님</label>
+    <button class="btn solid" id="make" type="button">내 이름 초대장 저장하기</button>
+    <p>이름이 들어간 초대장을 이미지로 받아요</p>
+  </div>
+  <dl class="facts">
+    <div class="row"><dt>일정</dt><dd>2026. 12. 14(mon) - 20(sun)<small>관람시간 10:00-18:00</small></dd></div>
+    <div class="row"><dt>오픈식</dt><dd>12. 15(tue) 18:00</dd></div>
+    <div class="row"><dt>장소</dt><dd>영남대학교 천마아트센터<small>경북 경산시 대학로 280</small></dd></div>
+    <div class="row"><dt>전시</dt><dd>영남대학교 시각디자인학과 과정전시<small>김경욱, BX, Visual Interaction Design</small></dd></div>
+  </dl>
+  <div class="btns">
+    <a class="btn" href="https://map.naver.com/p/search/%EC%98%81%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%B2%9C%EB%A7%88%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">길찾기</a>
+    <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%EA%B9%80%EA%B2%BD%EC%9A%B1%20%EA%B3%BC%EC%A0%95%EC%A0%84%EC%8B%9C&dates=20261214/20261221&location=%EC%98%81%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%B2%9C%EB%A7%88%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0&details=%EC%98%81%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90%20%EC%8B%9C%EA%B0%81%EB%94%94%EC%9E%90%EC%9D%B8%ED%95%99%EA%B3%BC%20%EA%B3%BC%EC%A0%95%EC%A0%84%EC%8B%9C" target="_blank" rel="noopener">캘린더에 추가</a>
+    <button class="btn" id="copy" type="button">링크 복사</button>
+  </div>
+  <p class="toast" id="toast" role="status"></p>
+  <button class="fold" id="fold" type="button">편지 다시 접기</button>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+.modal.on{display:flex;animation:fade .3s ease}
+.sheet{width:min(100%,380px);max-height:100%;display:grid;gap:12px;grid-template-rows:minmax(0,1fr) auto auto}
+.sheet img{width:100%;height:100%;max-height:68svh;object-fit:contain;border-radius:10px;animation:up .45s var(--ease)}
+.sheet .btns{grid-template-columns:1fr 1fr}
+.sheet .btn{background:rgba(255,255,255,.14);color:#fff}.sheet .btn.solid{background:#fff;color:#111}
+.sheet small{color:#fff;opacity:.6;text-align:center;font-size:13px}
+@keyframes fade{from{opacity:0}}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="초대장 미리보기">
+  <div class="sheet">
+    <img id="preview" alt="이름이 들어간 초대장 이미지">
+    <div class="btns"><button class="btn" id="close" type="button">닫기</button><button class="btn solid" id="dl" type="button">이미지 저장</button></div>
+    <small id="hint">저장이 안 되면 이미지를 길게 눌러 저장하세요</small>
+  </div>
+</div>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const b=document.body, seal=$('seal'), txt=$('txt'), info=$('info'), toast=$('toast'), logo=$('logo'), modal=$('modal');
+  const ins=[...document.querySelectorAll('.nameIn')];
+  let name='', dl=null, blob=null, tt;
+
+  const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2400)};
+  const ghost=document.createElement('span');ghost.className='ghost';document.body.appendChild(ghost);
+  const fit=el=>{ghost.style.font=getComputedStyle(el).font;const cs=getComputedStyle(el);ghost.style.letterSpacing=cs.letterSpacing;ghost.style.fontWeight=cs.fontWeight;ghost.style.fontSize=cs.fontSize;ghost.textContent=(el.value||el.placeholder)+'가';el.style.width=(ghost.offsetWidth+4)+'px'};
+  document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>ins.forEach(fit));
+  document.fonts&&document.fonts.ready.then(()=>ins.forEach(fit));
+  const setName=(v,from)=>{
+    name=v.trim().slice(0,10);
+    ins.forEach(i=>{if(i!==from)i.value=v;fit(i)});
+    document.querySelectorAll('.nm').forEach(e=>e.textContent=name);
+    document.querySelector('.hasname').hidden=!name;
+    $('sealTxt').textContent=name?name+'님, 눌러서 편지 열기':'눌러서 편지 열기';
+    $('make').textContent=name?name+'님 초대장 저장하기':'내 이름 초대장 저장하기';
+    try{localStorage.setItem('inv-name',name)}catch(e){}
+  };
+  ins.forEach(i=>i.addEventListener('input',()=>setName(i.value,i)));
+  ins.forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.id==='nameTop'?open(true):make()}}));
+  try{const s=localStorage.getItem('inv-name');if(s)setName(s)}catch(e){}
+  ins.forEach(fit);
+
+  document.querySelectorAll('.ln').forEach((el,i)=>{el.style.setProperty('--d',(0.6+i*0.26)+'s')});
+  const open=o=>{
+    if(o){b.classList.add('opening');setTimeout(()=>{b.classList.add('open');b.classList.remove('opening')},380)}
+    else{const y=window.scrollY;window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>b.classList.remove('open'),y>40?420:0)}
+    txt.setAttribute('aria-hidden',String(!o));info.setAttribute('aria-hidden',String(!o));
+  };
+  seal.addEventListener('click',()=>open(true));
+  $('fold').addEventListener('click',()=>open(false));
+
+  // 로고·썸네일 기울기
+  const tilt=(el,e,amt)=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--ry',(x*amt)+'deg');el.style.setProperty('--rx',(-y*amt)+'deg')};
+  const reset=el=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')};
+  $('stage').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tilt(logo,e,8)});
+  $('stage').addEventListener('pointerleave',()=>reset(logo));
+  logo.addEventListener('click',()=>{logo.classList.remove('pop');void logo.offsetWidth;logo.classList.add('pop')});
+  document.querySelectorAll('.works .swap').forEach(t=>{
+    t.addEventListener('pointerenter',()=>t.classList.add('hot'));
+    t.addEventListener('pointermove',e=>tilt(t,e,22));
+    t.addEventListener('pointerleave',()=>{t.classList.remove('hot');reset(t)});
+    t.addEventListener('pointerdown',e=>{t.classList.add('hot');tilt(t,e,22)});
+    t.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(()=>{t.classList.remove('hot');reset(t)},350)});
+  });
+
+  // 초대장 이미지 만들기 (1080×1920, 원본 시안 좌표 기준)
+  const S=0.25, cache={}, img=src=>cache[src]||(cache[src]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src}));
+  const parts=[['hl',210,348,1180,696],['hr',3066,348,1019,682],['logo',130,2348,3679,1827],['t1',758,5987,911,911],['t2',1707,5987,911,911],['t3',2656,5987,911,911],['title',598,7105,3121,278]];
+  const lines=[[1165,'나의 소중한 사람들만 받을 수 있다는 초대장 💌'],[1240,'이 편지는 영남대로부터 시작되어…. 저의 과정전에 초대합니다.'],[1280,'그동안 꼼지락거리며 멘헤라로 만든 것들을 보여주고 싶군요.'],[1350,'소정의 선물도 마련해 두었으니'],[1390,'빈손으로 와서 두 손 무겁게 돌아가세요.'],[1455,'그럼. -경욱이가-']];
+  const render=async()=>{
+    try{await Promise.all([document.fonts.load('500 22px Pretendard'),document.fonts.load('800 32px Pretendard')])}catch(e){}
+    const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+    x.fillStyle='#111';x.fillRect(0,0,1080,1920);
+    for(const [k,l,t,w,h] of parts){const im=await img(`img/${k}_b.webp`);x.drawImage(im,l*S,t*S,w*S,h*S)}
+    x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+    x.font='800 34px Pretendard, sans-serif';x.fillText(name+'님께',540,1100);
+    x.font='500 23px Pretendard, "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+    for(const [y,s] of lines)x.fillText(s,540,y);
+    return new Promise(r=>c.toBlob(r,'image/png'));
+  };
+  const make=async()=>{
+    if(!name){ $('nameSave').focus(); say('이름을 먼저 적어주세요'); return; }
+    $('make').disabled=true;
+    try{
+      blob=await render();
+      const u=$('preview').src; if(u.startsWith('blob:'))URL.revokeObjectURL(u);
+      $('preview').src=URL.createObjectURL(blob);
+      $('dl').hidden=!dl; modal.classList.add('on'); (dl?$('dl'):$('close')).focus();
+    }catch(e){ say('이미지를 만들지 못했어요. 다시 시도해 주세요'); }
+    $('make').disabled=false;
+  };
+  $('make').addEventListener('click',make);
+  const close=()=>{modal.classList.remove('on');$('make').focus()};
+  $('close').addEventListener('click',close);
+  modal.addEventListener('click',e=>{if(e.target===modal)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))close()});
+  $('dl').addEventListener('click',async()=>{
+    if(!dl||!blob)return;
+    try{ await dl.save({filename:`김경욱 과정전시 초대장 - ${name}.png`,data:blob}); close(); say('초대장을 저장했어요'); }
+    catch(e){
+      if(e&&e.code==='declined')return;
+      if(e&&e.code==='rate_limited'){say('잠시 후 다시 눌러주세요');return}
+      $('dl').hidden=true; $('hint').textContent='여기서는 바로 저장이 안 돼요. 이미지를 길게 눌러 저장하세요';
+    }
+  });
+  if(window.claude&&claude.use)claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
+  else dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return{status:'saved'}}};
+
+  $('copy').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(location.href.split('#')[0]);say('링크를 복사했어요')}
+    catch(e){say('복사가 막혀 있어요. 주소창의 링크를 공유해 주세요')}
+  });
+}
+</script>
+</body>
+</html>
