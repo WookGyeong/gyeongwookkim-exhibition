@@ -109,9 +109,10 @@ body.open .info{opacity:1;transform:none;pointer-events:auto;transition:opacity 
 .save{display:grid;gap:14px;padding:26px 20px 20px;background:color-mix(in srgb,var(--ink) 8%,var(--bg));border-radius:22px;text-align:center}
 .save .name{font-size:22px;font-weight:700}
 .save p{margin:-4px 0 0;font-size:13px;opacity:.5}
-.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.seg button{min-height:40px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:600;opacity:.55;cursor:pointer;transition:background .2s,opacity .2s}
-.seg button.on{background:color-mix(in srgb,var(--ink) 14%,var(--bg));opacity:1}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:48px;border:0;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,var(--bg));color:var(--ink);font:inherit;font-size:14px;font-weight:600;opacity:.5;cursor:pointer;transition:background .2s,opacity .2s,transform .15s}
+.seg button:active{transform:scale(.97)}
+.seg button.on{background:color-mix(in srgb,var(--ink) 18%,var(--bg));opacity:1}
 .seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .facts{margin:0;display:grid;background:color-mix(in srgb,var(--ink) 8%,var(--bg));border-radius:22px;padding:6px 20px}
 .row{display:grid;grid-template-columns:4.5em 1fr;gap:4px 12px;padding:16px 0}
