@@ -109,6 +109,10 @@ body.open .info{opacity:1;transform:none;pointer-events:auto;transition:opacity 
 .save{display:grid;gap:14px;padding:26px 20px 20px;background:color-mix(in srgb,var(--ink) 8%,var(--bg));border-radius:22px;text-align:center}
 .save .name{font-size:22px;font-weight:700}
 .save p{margin:-4px 0 0;font-size:13px;opacity:.5}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.seg button{min-height:40px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:600;opacity:.55;cursor:pointer;transition:background .2s,opacity .2s}
+.seg button.on{background:color-mix(in srgb,var(--ink) 14%,var(--bg));opacity:1}
+.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .facts{margin:0;display:grid;background:color-mix(in srgb,var(--ink) 8%,var(--bg));border-radius:22px;padding:6px 20px}
 .row{display:grid;grid-template-columns:4.5em 1fr;gap:4px 12px;padding:16px 0}
 .row+.row{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 9%,transparent)}
@@ -130,8 +134,9 @@ body.open .info{opacity:1;transform:none;pointer-events:auto;transition:opacity 
 <section class="info" id="info" aria-hidden="true">
   <div class="save">
     <label class="name">(<input id="nameSave" class="nameIn" maxlength="10" placeholder="이름" autocomplete="off" aria-label="초대장에 넣을 이름">)님</label>
+    <div class="seg" role="group" aria-label="저장할 버전"><button type="button" class="on" data-v="full" aria-pressed="true">편지 글 포함</button><button type="button" data-v="name" aria-pressed="false">이름만</button></div>
     <button class="btn solid" id="make" type="button">내 이름 초대장 저장하기</button>
-    <p>이름이 들어간 초대장을 이미지로 받아요</p>
+    <p id="saveNote">이름과 편지 글이 들어간 초대장을 이미지로 받아요</p>
   </div>
   <dl class="facts">
     <div class="row"><dt>일정</dt><dd>2026. 12. 14(mon) - 20(sun)<small>관람시간 10:00-18:00</small></dd></div>
@@ -171,7 +176,7 @@ body.open .info{opacity:1;transform:none;pointer-events:auto;transition:opacity 
   const $=id=>document.getElementById(id);
   const b=document.body, seal=$('seal'), txt=$('txt'), info=$('info'), toast=$('toast'), logo=$('logo'), modal=$('modal');
   const ins=[...document.querySelectorAll('.nameIn')];
-  let name='', dl=null, blob=null, tt;
+  let name='', dl=null, blob=null, tt, ver='full';
 
   const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2400)};
   const ghost=document.createElement('span');ghost.className='ghost';document.body.appendChild(ghost);
@@ -225,9 +230,10 @@ body.open .info{opacity:1;transform:none;pointer-events:auto;transition:opacity 
     x.fillStyle='#111';x.fillRect(0,0,1080,1920);
     for(const [k,l,t,w,h] of parts){const im=await img(`img/${k}_b.webp`);x.drawImage(im,l*S,t*S,w*S,h*S)}
     x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
-    x.font='800 34px Pretendard, sans-serif';x.fillText(name+'님께',540,1100);
+    if(ver==='name'){x.font='800 54px Pretendard, sans-serif';x.fillText(name+'님께',540,1265)}
+    else{x.font='800 34px Pretendard, sans-serif';x.fillText(name+'님께',540,1100);
     x.font='500 23px Pretendard, "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
-    for(const [y,s] of lines)x.fillText(s,540,y);
+    for(const [y,s] of lines)x.fillText(s,540,y);}
     return new Promise(r=>c.toBlob(r,'image/png'));
   };
   const make=async()=>{
@@ -242,13 +248,14 @@ body.open .info{opacity:1;transform:none;pointer-events:auto;transition:opacity 
     $('make').disabled=false;
   };
   $('make').addEventListener('click',make);
+  document.querySelectorAll('.seg button').forEach(bt=>bt.addEventListener('click',()=>{ver=bt.dataset.v;document.querySelectorAll('.seg button').forEach(o=>{const on=o===bt;o.classList.toggle('on',on);o.setAttribute('aria-pressed',String(on))});$('saveNote').textContent=ver==='name'?'편지 글 없이 이름만 들어간 초대장을 받아요':'이름과 편지 글이 들어간 초대장을 이미지로 받아요'}));
   const close=()=>{modal.classList.remove('on');$('make').focus()};
   $('close').addEventListener('click',close);
   modal.addEventListener('click',e=>{if(e.target===modal)close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))close()});
   $('dl').addEventListener('click',async()=>{
     if(!dl||!blob)return;
-    try{ await dl.save({filename:`김경욱 과정전시 초대장 - ${name}.png`,data:blob}); close(); say('초대장을 저장했어요'); }
+    try{ await dl.save({filename:`김경욱 과정전시 초대장 - ${name}${ver==='name'?'':' (편지)'}.png`,data:blob}); close(); say('초대장을 저장했어요'); }
     catch(e){
       if(e&&e.code==='declined')return;
       if(e&&e.code==='rate_limited'){say('잠시 후 다시 눌러주세요');return}
