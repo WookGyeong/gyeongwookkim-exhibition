@@ -104,8 +104,8 @@ body.open .swap img+img{opacity:1}
 </main>
 
 <style>
-.info{width:min(100%,520px);margin:0 auto;padding:8px 5.4% 56px;display:grid;gap:22px;opacity:0;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
-body.open .info{opacity:1;transform:none;pointer-events:auto;transition:opacity .8s ease .9s,transform .8s ease .9s}
+.info{width:min(100%,520px);margin:0 auto;padding:8px 5.4% 56px;display:none;gap:22px}
+body.open .info{display:grid;animation:up .8s ease .9s both}
 .save{display:grid;gap:14px;padding:26px 20px 20px;background:color-mix(in srgb,var(--ink) 8%,var(--bg));border-radius:22px;text-align:center}
 .save .name{font-size:22px;font-weight:700}
 .save p{margin:-4px 0 0;font-size:13px;opacity:.5}
