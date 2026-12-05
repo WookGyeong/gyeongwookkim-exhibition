@@ -191,11 +191,10 @@ body.open .info{display:grid;animation:up .8s ease .9s both}
     document.querySelector('.hasname').hidden=!name;
     $('sealTxt').textContent=name?name+'님, 눌러서 편지 열기':'눌러서 편지 열기';
     $('make').textContent=name?name+'님 초대장 저장하기':'내 이름 초대장 저장하기';
-    try{localStorage.setItem('inv-name',name)}catch(e){}
   };
   ins.forEach(i=>i.addEventListener('input',()=>setName(i.value,i)));
   ins.forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.id==='nameTop'?open(true):make()}}));
-  try{const s=localStorage.getItem('inv-name');if(s)setName(s)}catch(e){}
+  try{localStorage.removeItem('inv-name')}catch(e){}
   ins.forEach(fit);
 
   document.querySelectorAll('.ln').forEach((el,i)=>{el.style.setProperty('--d',(0.6+i*0.26)+'s')});
