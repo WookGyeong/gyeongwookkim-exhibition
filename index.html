@@ -39,6 +39,7 @@ body.open .swap img+img{opacity:1}
 
 <style>
 .stage{width:min(100%,520px);margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:6.5% 5.4% 7%}
+body.open .stage{padding-bottom:max(76px,7%)}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
 .hl{width:29%;animation:down .8s var(--ease) .1s both}.hr{width:25.5%;animation:down .8s var(--ease) .25s both}
 .mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14% 0 6%}
@@ -145,9 +146,9 @@ body.open .info{display:grid;animation:up .8s ease .9s both}
 <section class="info" id="info" aria-hidden="true">
   <div class="save">
     <label class="name">(<input id="nameSave" class="nameIn" maxlength="10" placeholder="이름" autocomplete="off" aria-label="초대장에 넣을 이름">)님</label>
-    <div class="seg" role="group" aria-label="저장할 버전"><button type="button" class="on" data-v="full" aria-pressed="true">편지 글 포함</button><button type="button" data-v="name" aria-pressed="false">이름만</button></div>
+    <div class="seg" role="group" aria-label="저장할 버전"><button type="button" data-v="full" aria-pressed="false">편지 글 포함</button><button type="button" class="on" data-v="name" aria-pressed="true">이름만</button></div>
     <button class="btn solid" id="make" type="button">내 이름 초대장 저장하기</button>
-    <p id="saveNote">이름과 편지 글이 들어간 초대장을 이미지로 받아요</p>
+    <p id="saveNote">편지 글 없이 이름만 들어간 초대장을 받아요</p>
   </div>
   <dl class="facts">
     <div class="row"><dt>일정</dt><dd>2026. 12. 14(mon) - 20(sun)<small>관람시간 10:00-18:00</small></dd></div>
@@ -163,6 +164,17 @@ body.open .info{display:grid;animation:up .8s ease .9s both}
   <p class="toast" id="toast" role="status"></p>
   <button class="fold" id="fold" type="button">편지 다시 접기</button>
 </section>
+
+<style>
+.more{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:5;transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:13px;font-weight:600;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .4s ease,transform .4s var(--ease)}
+.more.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.more svg{width:16px;height:16px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+.more:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+<button class="more" id="more" type="button" aria-label="아래로 내려서 일정과 저장 보기"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l4 4 4-4"/></svg></button>
 
 <style>
 .modal{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
@@ -187,7 +199,7 @@ body.open .info{display:grid;animation:up .8s ease .9s both}
   const $=id=>document.getElementById(id);
   const b=document.body, seal=$('seal'), txt=$('txt'), info=$('info'), toast=$('toast'), logo=$('logo'), modal=$('modal');
   const ins=[...document.querySelectorAll('.nameIn')];
-  let name='', dl=null, blob=null, tt, ver='full';
+  let name='', dl=null, blob=null, tt, ver='name';
 
   const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2400)};
   const ghost=document.createElement('span');ghost.className='ghost';document.body.appendChild(ghost);
@@ -213,10 +225,16 @@ body.open .info{display:grid;animation:up .8s ease .9s both}
     else{const y=window.scrollY;window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{b.classList.remove('open');document.documentElement.classList.remove('open')},y>40?420:0)}
     txt.setAttribute('aria-hidden',String(!o));info.setAttribute('aria-hidden',String(!o));
   };
+  const more=$('more'); let shown=false;
+  const upd=()=>{const on=b.classList.contains('open')&&shown===false&&window.scrollY<120&&!modal.classList.contains('on');more.classList.toggle('on',on)};
+  window.addEventListener('scroll',()=>{if(window.scrollY>120)shown=true;upd()},{passive:true});
+  more.addEventListener('click',()=>{shown=true;upd();info.scrollIntoView({behavior:'smooth',block:'start'})});
+  seal.addEventListener('click',()=>{shown=false;setTimeout(upd,2600)});
+  $('fold').addEventListener('click',()=>{more.classList.remove('on')});
   seal.addEventListener('click',()=>open(true));
   $('fold').addEventListener('click',()=>open(false));
 
-  // 로고·썸네일 기울기
+  // 로고, 썸네일 기울기
   const tilt=(el,e,amt)=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--ry',(x*amt)+'deg');el.style.setProperty('--rx',(-y*amt)+'deg')};
   const reset=el=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')};
   $('stage').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tilt(logo,e,8)});
