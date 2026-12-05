@@ -24,7 +24,8 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);transition:background .9s ease,color .9s ease}
 body{font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
-body.open{--bg:#111;--ink:#fff}
+html.open,body.open{--bg:#111;--ink:#fff}
+html{min-height:100%}
 img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 .ink{background:var(--ink);transition:background-color .9s ease;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
 .swap{position:relative}.swap img+img{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
@@ -208,8 +209,8 @@ body.open .info{display:grid;animation:up .8s ease .9s both}
 
   document.querySelectorAll('.ln').forEach((el,i)=>{el.style.setProperty('--d',(0.6+i*0.26)+'s')});
   const open=o=>{
-    if(o){b.classList.add('opening');setTimeout(()=>{b.classList.add('open');b.classList.remove('opening')},380)}
-    else{const y=window.scrollY;window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>b.classList.remove('open'),y>40?420:0)}
+    if(o){b.classList.add('opening');setTimeout(()=>{b.classList.add('open');document.documentElement.classList.add('open');b.classList.remove('opening')},380)}
+    else{const y=window.scrollY;window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{b.classList.remove('open');document.documentElement.classList.remove('open')},y>40?420:0)}
     txt.setAttribute('aria-hidden',String(!o));info.setAttribute('aria-hidden',String(!o));
   };
   seal.addEventListener('click',()=>open(true));
